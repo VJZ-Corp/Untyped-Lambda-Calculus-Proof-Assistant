@@ -1,6 +1,7 @@
 # Untyped $\lambda$-Calculus Theorem Interpreter 
 
-[!WARNING] > Please keep this repository private until completed (estimated June 2027)
+> [!WARNING] 
+> Please keep this repository private until completed (estimated June 2027)
 
 ## Project Proposal (Tentative)
 
