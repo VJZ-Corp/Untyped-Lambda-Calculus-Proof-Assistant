@@ -14,6 +14,8 @@ Propositional logic can be modeled as a Boolean Algebra, usually the minimal suc
 
 Now, we aim to add the quantifiers $\forall$ and $\exists$. Before that, we need to establish what it means to have a predicate $\varphi$ over some domain of discourse $\mathbf{D} = \{x,y,z,\dots\}$. We model $\varphi$ as a function $\varphi : \mathbf{D} \rightarrow \mathbb{B}_{\lambda}$. The essence of $\lambda$-Calculus is functions, so this isn't too hard.
 
+> Work in progress
+
 The most general form of $\forall$ is $\forall x \in \mathbf{D}, \varphi(x)$. The $x \in \mathbf{D}$ part checks that make sure that the domain is correct. From here, we take inspiration from game semantics of logic to develop our own "function" semantics. Namely, $\forall$ is a *challenge* function. It asks for anything, checks those which are members of $\mathbf{D}$, and then gives back $\varphi$'s output on it.
 
 However, we run into an issue. How should we define equality?
@@ -41,3 +43,15 @@ $$
 (\lambda x y .\ x \ y \ \bot) \ a \ (b \ c \ \bot) \equiv_{\beta} \\
 a \ (b \ c \ \bot) \ \bot
 $$
+
+## Arithmetic 
+
+We can use the *Church Numeral* encoding for basic arithmetic. To summarize, for $n \in \mathbb{N}$ we have
+
+$$
+n \cong \lambda f . \ \lambda x . \ f^{\circ n} \ x.
+$$
+
+We assign the right handside function to be the definition of $n$. Now, we can write $n \ f \ x = f^{\circ n} \ x$.
+
+*Remark*. This might seem circular, and it is, but so is the definition of $\mathbb{N}$ in regular mathematics. In particular, both WFFs and the $\mathrm{succ}$ definition rely on $\mathbb{N}$ existing.
