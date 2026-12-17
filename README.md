@@ -1,7 +1,7 @@
 # Untyped $\lambda$-Calculus Theorem Interpreter 
 
 > [!WARNING] 
-> This is a development branch and reflects an incomplete version of the code. The code here can be potentially unstable and verify incorrect proofs. 
+> This is a development branch and reflects an incomplete version of the code. The code here can be potentially unstable and verify incorrect proofs. Everything is subject to change!
 
 ## Abstract
 

@@ -1,3 +1,5 @@
+# THIS CODE IS NOT UP TO DATE
+
 from .lexer import Token
 from .parser import Node
 from . import logger
@@ -118,8 +120,7 @@ class Lambda(Term): # UNCURRIED! add curry support?
 def buildLambdaNode(node):
     ret = None
     if node.data.tokenType == Token.EVAL:
-        # im hard coding this sorry
-        # -1 for slightly less hard code
+        # -1 for slightly less hardcode
         ret = Lambda(buildLambdaNode(node.kids[0].kids[0]), buildLambdaNode(node.kids[0].kids[-1]), [buildLambdaNode(node.kids[1])])
     if node.data.tokenType == Token.LAMBDA:
         # 1 or -1?

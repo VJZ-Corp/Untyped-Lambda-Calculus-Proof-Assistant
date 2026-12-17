@@ -1,3 +1,5 @@
+# THIS CODE IS NOT UP TO DATE
+
 from .lexer import Token
 from . import logger
 from . import error
