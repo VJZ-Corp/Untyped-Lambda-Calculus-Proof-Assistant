@@ -1,0 +1,32 @@
+# This file concerns itself with basic definitions of a boolean algebra.
+
+# definitions
+define TRUE := 'K';
+define FALSE := 'K (S K K)';
+define OR := 'S (S K K) (K K)';
+
+# the theorem
+theorem thm1 := 'OR TRUE FALSE' = 'TRUE' {
+    reduce '|OR TRUE FALSE';
+    reduce '|(S (S K K) (K K) TRUE FALSE)';
+    reduce '|(S K K TRUE (K K TRUE) FALSE)';
+    reduce '|(K TRUE (K TRUE) (K K TRUE) FALSE)';
+    reduce '|(TRUE (K K TRUE) FALSE)';
+    reduce '|(K (K K TRUE) FALSE)';
+    reduce '|(K K TRUE)';
+    symm;
+    reduce '|TRUE';
+    refl;
+};
+
+theorem thm2 := 'OR FALSE FALSE' = 'FALSE' {
+    reduce '|(OR FALSE FALSE)';
+    reduce '|(S (S K K) (K K) FALSE FALSE)';
+    reduce '|(S K K FALSE (K K FALSE) FALSE)';  
+    reduce '|(K FALSE (K FALSE) (K K FALSE) FALSE)';
+    reduce '|(FALSE (K K FALSE) FALSE)';
+    reduce '|(K (S K K) (K K FALSE) FALSE)';
+    reduce '|(S K K FALSE)';
+    reduce '|(K FALSE (K FALSE))';
+    refl;
+};

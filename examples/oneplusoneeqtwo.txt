@@ -1,0 +1,46 @@
+# Proof that 1+1=2
+
+define 1 := 'S K K';
+define 2 := 'S (S (K S) K) (S (S (K S) K) (K (S K K)))';
+define + := 'S (S K K) (K(S(S(K S)K)))';
+
+theorem oneplusoneeqtwo := '+ 1 1 f x' = '2 f x' {
+    # LHS work
+    reduce '|+ 1 1 f x';
+    reduce '(|S (S K K) (K (S (S (K S) K))) 1 1 f x)';
+    reduce '(|S K K 1 (K (S (S (K S) K)) 1) 1 f x)';
+    reduce '(|K 1 (K 1) (K (S (S (K S) K)) 1) 1 f x)';
+    reduce '(|1 (K (S (S (K S) K)) 1) 1 f x)';
+    reduce '|(S K K (K (S (S (K S) K)) 1) 1 f x)';
+    reduce '|(K (K (S (S (K S) K)) 1) (K (K (S (S (K S) K)) 1)) 1 f x)';
+    reduce '|(K (S (S (K S) K)) 1 1 f x)';
+    reduce '|(S (S (K S) K) 1 f x)';
+    reduce '|(S (K S) K f (1 f) x)';
+    reduce '|(K S f (K f) (1 f) x)';
+    reduce '|(S (K f) (1 f) x)';
+    reduce '|(K f x (1 f x))';
+    reduce '(f (|1 f x))';
+    reduce '(f (|S K K f x))';
+    reduce '(f (|K f (K f) x))';
+
+    # RHS work
+    symm;
+    reduce '(|2 f x)';
+    reduce '|(S (S (K S) K) (S (S (K S) K) (K (S K K))) f x)';
+    reduce '|(S (K S) K f (S (S (K S) K) (K (S K K)) f) x)';
+    reduce '|(K S f (K f) (S (S (K S) K) (K (S K K)) f) x)';
+    reduce '|(S (K f) (S (S (K S) K) (K (S K K)) f) x)';
+    reduce '|(K f x (S (S (K S) K) (K (S K K)) f x))';
+    reduce '|(f (S (S (K S) K) (K (S K K)) f x))';
+    reduce '(f (|S (S (K S) K) (K (S K K)) f x))';
+    reduce '(f (|S (K S) K f (K (S K K) f) x))';
+    reduce '(f (|K S f (K f) (K (S K K) f) x))';
+    reduce '(f (|S (K f) (K (S K K) f) x))';
+    reduce '(f (|K f x (K (S K K) f x)))';
+    reduce '(f (f (|K (S K K) f x)))';
+    reduce '(f (f (|S K K x)))';
+    reduce '(f (f (|K x (K x))))';
+    
+    refl;
+};
+
