@@ -6,4 +6,4 @@ The purpose of this project is to develop a basic interactive theorem prover tha
 
 ## Disclaimer
 
-This project is in heavy development right now under the development branch.
+This project is in heavy development right now under the [development branch](https://github.com/VJZ-Corp/Untyped-Lambda-Calculus-Proof-Assistant/tree/dev).
